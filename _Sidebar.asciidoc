@@ -1,0 +1,7 @@
+* https://github.com/neoteric-eu/neo-starters/wiki[Introduction]
+* Project structure
+* Starters
+** https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC[neo-starter-springmvc]
+** neo-starter-springmvc-test
+** neo-starter-jersey (deprecated)
+** neo-starter-jersey-test (deprecated)
