@@ -96,7 +96,36 @@ For development purposes showing whole stacktrace in error message can be helpfu
 
 You can fully disable REST Exception handling behaviour with `neostarter.mvc.restErrorHandling.enabled=false`
 
+### Bean validation
 
+In contrast to standard Bean Validation support, there is a field name resolution changed. It takes field's `@JsonProperty` annotation to the equation. When it's available the field name is retrieved from the annotation value.
+
+There is a default handler available for resolving validation errors - `MethodArgumentNotValidExceptionHandler`
+which adds `violations` JSON field, ex:
+
+[source, json]
+----
+{
+...
+"exception": "org.springframework.web.bind.MethodArgumentNotValidException",
+  "message": "appointment has 2 validation errors",
+  "violations": [
+    {
+      "property": "appointment",
+      "type": "TEST_CLASS_VALIDATION",
+      "message": "error_message"
+    },
+    {
+      "property": "id",
+      "type": "SIZE",
+      "invalidValue": "ab",
+      "message": "size must be between 3 and 2147483647"
+    }
+  ]
+}
+----
+
+where property 
 
 ### Swagger2 support
 
