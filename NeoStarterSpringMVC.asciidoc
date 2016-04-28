@@ -50,8 +50,6 @@ public class FallbackExceptionHandler implements RestExceptionHandler<Exception>
 <1> `@RestExceptionHandlerProvider` annotated classes are scanned and initialized on application startup. Scanning scope is deriven from `@ComponentScan`, hence no need to specify separate package(s) range. 
 <2> Provide an error message to return for given exception. Possible return types are: `String`, `List` and `Map`.
 
-[TIP]
-====
 It is possible to add additional fields to error message. To do that you need to override default `RestExceptionHandler` `additionalInfo` method:
 
 [source,java]
@@ -60,7 +58,7 @@ It is possible to add additional fields to error message. To do that you need to
         return null;
     }
 ----
-====
+
 ### @RestExceptionHandlerProvider
 
 @RestExceptionHandlerProvider annotation comes with 4 parameters with sensible default values:
@@ -93,7 +91,7 @@ For development purposes showing stacktrace in error message can be really helpf
 [source,json]
 ----
 "stackTrace" : {
-    "[0]" : "java.lang.RuntimeException: eao",
+    "[0]" : "java.lang.RuntimeException: some error",
     "[1]" : "  at com.neoteric.starter.mvc.errorhandling.StarterErrorHandlingAutoConfigurationTest$SwaggerConfiguration.hello(StarterErrorHandlingAutoConfigurationTest.java:138)",
     ...
     "[51]" : "  at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)",
@@ -106,7 +104,7 @@ You can fully disable REST Exception handling behaviour with `*neostarter.mvc.re
 
 ## Bean validation
 
-In contrast to standard Bean Validation support, there is a property path resolution changed. It takes field's `@JsonProperty` annotation to the equation - when it's available the field name is retrieved from the annotation value.
+In contrast to standard JSR-303 Bean Validation support, there is a property path resolution changed. It takes field's `@JsonProperty` annotation to the equation - when it's available the field name is retrieved from the annotation value.
 
 There is a default handler available for resolving validation errors - `MethodArgumentNotValidExceptionHandler`
 which adds JSON `violations` field, ex:
@@ -132,22 +130,40 @@ which adds JSON `violations` field, ex:
   ]
 }
 ----
-<1> abc
+<1> "appointment" is a name of the validated object.
+<2> This violation is a result of a failed class constraint without property path specified. Hence, property is the validated object name.
+<3> It is an upper underscored name of the constraint name (annotation) which produced the violation.
+<4> This violation is a result of a failed field constraint (or class constraint with provided property path). Hence, property is the validated field name.
+<5> Value which did not pass validation rule.
+
+[IMPORTANT]
+====
+When providing property path in class constraint validator, ie.:
+
+[source, java]
+----
+context.buildConstraintViolationWithTemplate("message")
+     .addPropertyNode("fieldName")
+     .addConstraintViolation();
+----
+
+*fieldName* has to be a Java field name (not `@JsonProperty` value)
+====
 
 ## Swagger2 support
 
-This starter comes with a built in Swagger2 support (provided by http://springfox.github.io/springfox/[SpringFox])
+This starter comes with a built in Swagger2 support (provided by http://springfox.github.io/springfox/[SpringFox] )
 It comes with a default, configurable `Docket` bean. Swagger information is available at: '/swagger' endpoint.
 
 There are 2 options to narrow down the scope of the Docket:
 
-- You can provide base package for scanning with `neostarter.swagger.basePackage`. It defaults to _com.neoteric_. If you
+- You can provide base package for scanning with `*neostarter.swagger.basePackage*`. It defaults to _com.neoteric_. If you
 change it to empty String, all packages will be scanned.
-- You can provide base prefix for your business API via `neostarter.mvc.apiPath` (ex. '/api'). Ii defaults to no prefix.
+- You can provide base prefix for your business API via `*neostarter.mvc.apiPath*` (ex. '/api'). Ii defaults to no prefix.
 
 You can provide Swagger Api info by populating `neostarter.swagger.*` properties.
 
-To disable Swagger use `neostarter.swagger.enabled=false`
+To disable Swagger use `*neostarter.swagger.enabled=false*`
 
 
 ## Class name aware request mapping
@@ -155,7 +171,7 @@ To disable Swagger use `neostarter.swagger.enabled=false`
 To avoid assigning same `@RequestMapping` on particular classes you can provide class name patterns
 the mapping should follow. It is helpful when you want expose your business API with a given prefix.
 
-To achieve that provide map property called `neostarter.mvc.classSuffixToPrefix`, where key is a class suffix
+To achieve that provide map property called `*neostarter.mvc.classSuffixToPrefix*`, where key is a class suffix
 (case sensitive) and prefix which should be added to the mapped URL, ex:
 
 [source,yml]
