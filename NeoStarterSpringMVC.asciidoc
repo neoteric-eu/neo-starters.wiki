@@ -100,7 +100,7 @@ Starter provides default handlers for common exceptions.
 |false
 |===
 
-When Spring Security is on classpath these handlers are available:
+When Spring Security is on the classpath, these handlers are available:
 
 |===
 |Handler class |Exception type |HTTP Status |Log Level| Suppress exception
