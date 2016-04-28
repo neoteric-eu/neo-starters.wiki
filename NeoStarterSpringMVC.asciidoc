@@ -100,7 +100,25 @@ Starter provides default handlers for common exceptions.
 |false
 |===
 
-NOTE: All of them don't suppress stacktrace by default.
+When Spring Security is on classpath these handlers are available:
+
+|===
+|Handler class |Exception type |HTTP Status |Log Level| Suppress exception
+
+|`AuthenticationExceptionHandler`
+|`AuthenticationException`
+|403
+|ERROR
+|true
+
+|`AccessDeniedExceptionHandler`
+|`AccessDeniedException`
+|403
+|ERROR
+|true
+|===
+
+NOTE: All of the handlers don't suppress stacktrace by default.
 
 You can disable default handlers by setting `*neostarter.mvc.restErrorHandling.defaultHandlersEnabled=false*`. With default mappers off (they provide `FallbackExceptionHandler`, which binds to `Exception`) if no handler found for given exception `NoExceptionHandlerFoundException` is thrown.
 
