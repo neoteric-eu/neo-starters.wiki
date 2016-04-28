@@ -79,12 +79,18 @@ Starter provides default handlers for common exceptions.
 |`Exception`
 |500
 |ERROR
-|false
+|true
 
 |https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC/_edit#methodargumentnotvalidexceptionhandler[`MethodArgumentNotValidExceptionHandler`]
 |`MethodArgumentNotValidException`
 |400
 |WARN
+|false
+
+|`HttpMessageNotReadableExceptionHandler`
+|`HttpMessageNotReadableException`
+|400
+|ERROR
 |false
 |===
 
