@@ -80,6 +80,12 @@ Starter provides default handlers for common exceptions.
 |500
 |ERROR
 |false
+
+|https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC/_edit#methodargumentnotvalidexceptionhandler[`MethodArgumentNotValidExceptionHandler`]
+|`MethodArgumentNotValidException`
+|400
+|WARN
+|false
 |===
 
 NOTE: All of them don't suppress stacktrace by default.
@@ -105,6 +111,8 @@ You can fully disable REST Exception handling behaviour with `*neostarter.mvc.re
 ## Bean validation
 
 In contrast to standard JSR-303 Bean Validation support, there is a property path resolution changed. It takes field's `@JsonProperty` annotation to the equation - when it's available the field name is retrieved from the annotation value.
+
+### MethodArgumentNotValidExceptionHandler
 
 There is a default handler available for resolving validation errors - `MethodArgumentNotValidExceptionHandler`
 which adds JSON `violations` field, ex:
