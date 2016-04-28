@@ -21,8 +21,8 @@ General concept is to map exceptions thrown by the application to a standardized
   "message" : "Unknown error" <7>
 }
 ----
-<1> time, when the exception occured.
-<2> request id assigned to current request, value fetched from `MDC.get("REQUEST_ID")`. It is skipped when no request id available.
+<1> Time, when the exception occured.
+<2> Request id assigned to current request, value fetched from `MDC.get("REQUEST_ID")`. It is skipped when no request id available.
 <3> current request URI
 <4> HTTP Status code returned
 <5> HTTP Status phrase
