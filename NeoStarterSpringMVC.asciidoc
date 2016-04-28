@@ -121,7 +121,7 @@ In contrast to standard JSR-303 Bean Validation support, there is a property pat
 ### MethodArgumentNotValidExceptionHandler
 
 There is a default handler available for resolving validation errors - `MethodArgumentNotValidExceptionHandler`
-which adds JSON `violations` field, ex:
+which adds JSON `violations` list, ex:
 
 [source, json]
 ----
