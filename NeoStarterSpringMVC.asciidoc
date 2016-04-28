@@ -92,6 +92,12 @@ Starter provides default handlers for common exceptions.
 |400
 |ERROR
 |false
+
+|`IllegalArgumentExceptionHandler`
+|`IllegalArgumentException`
+|400
+|ERROR
+|false
 |===
 
 NOTE: All of them don't suppress stacktrace by default.
