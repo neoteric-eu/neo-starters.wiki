@@ -51,7 +51,7 @@ public class RestAssuredBeforeTest {
 ----
 @RunWith(SpringRunner.class)
 @SpringBootEmbeddedTest
-public class RestAssuredBeforeTest {
+public class RestAssuredAfterTest {
 
     @Test
     public void test() throws Exception {
@@ -73,7 +73,7 @@ In addition it bootstraps REST-assured MockMVC configuration (with `webAppContex
 ----
 @RunWith(SpringRunner.class)
 @SpringBootTest
-public class RestAssuredBeforeTest {
+public class RestAssuredMockMvcBeforeTest {
 
     @Autowired
     WebApplicationContext wac;
@@ -102,7 +102,7 @@ public class RestAssuredBeforeTest {
 ----
 @RunWith(SpringRunner.class)
 @SpringBootMockMvcTest
-public class RestAssuredBeforeTest {
+public class RestAssuredMockMvcAfterTest {
 
     @Test
     public void test() throws Exception {
