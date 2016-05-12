@@ -117,7 +117,13 @@ NOTE: `@SpringBootMockMvcTest` has a single parameter `print() default false`. I
 
 ## @FixedClock
 
-Abc
+When using Java 8 JSR-310 Date and Time API you should pay attention to making testing current Date/Time as easy as possible. Best way to achieve that is to prefer using `now(Clock clock)` method over no-args one `now()`, (i.e. `ZonedDateTime.now(clock)`), define a `Clock` Bean and inject it wherever you need it. `neo-starter-springmvc` already provides a `Clock` Bean with UTC TimeZone set.
+
+Then if you need to set current date to a fixed value in your test, all you need to do is to add `@FixedClock` annotation to your test class. It uses introduced in Spring Boot 1.4.0.M2 `@MockBean` mechanism. After annotating your test class, all tests will used mocked `Clock` Bean with a default time set to `"2010-01-10T10:00:00Z"` If you need specific date / time, just provide it as annotation parameter.
+
+It is also possible to override fixed date / time in particular test methods. Just add the `@FixedClock` annotation to the method and provide different value.
+
+NOTE: To properly use this feature, you always have to annotate test class in the first place. If you annotate only a test method, `IllegalStateException` will be thrown.
 
 ## @WireMock
 
