@@ -11,3 +11,53 @@ In addition to https://docs.spring.io/spring-boot/docs/1.4.0.M2/reference/htmlsi
 - http://pragmatists.github.io/JUnitParams/[JunitParams] -- "`__Parameterised tests that don't suck__`"
 - http://wiremock.org/[WireMock] -- mocking and stubbing external dependencies with an actual HTTP server
 - https://github.com/jayway/rest-assured[REST-assured] -- Testing REST services with easy to use DSL (supports testing with `MockMVC`)
+
+## Testing entry-point
+
+For less boilerplate test classes, 2 meta-annotations exists: `@SpringBootEmbeddedTest` and `@SpringBootMockMvcTest`.
+
+### `@SpringBootEmbeddedTest`
+
+`@SpringBootEmbeddedTest` is a `@SpringBootTest` annotation that comes with a predefined webEnvironment set to `WebEnvironment.RANDOM_PORT`. It spins up embedded servlet container with 
+
+REST-assured configuration is associated with that annotation: It makes REST-assured use Spring Boot's random port and the same `ObjectMapper` as the application under test uses. No need to specify boilerplate REST-assured configuration anymore.
+
+[source,java]
+.Before:
+----
+@RunWith(SpringRunner.class)
+@SpringBootTest
+public class RestAssuredBeforeTest {
+
+    @LocalServerPort
+    private int port;
+
+    @Before
+    public void setUpRestAssuredPort() {
+        RestAssured.port = this.port;
+    }
+
+    @Test
+    public void test() throws Exception {
+        get("/api/first")
+            .then()
+            .statusCode(200);
+    }
+}
+----
+
+[source,java]
+.After:
+----
+@RunWith(SpringRunner.class)
+@SpringBootEmbeddedTest
+public class RestAssuredBeforeTest {
+
+    @Test
+    public void test() throws Exception {
+        get("/api/first")
+            .then()
+            .statusCode(200);
+    }
+}
+----
