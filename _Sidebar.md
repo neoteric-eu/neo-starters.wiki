@@ -7,5 +7,6 @@
     * [Swagger support](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#swagger2-support)
     * [Class name RequestMapping](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#class-name-aware-request-mapping)
   * [neo-starter-springmvc-test](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest)
+    * [Testing dependencies](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest#testing-libraries)
   * neo-starter-jersey (deprecated)
   * neo-starter-jersey-test (deprecated)
