@@ -120,6 +120,7 @@ NOTE: If you mix two kinds of tests, remember of REST-assured proper import stat
 ## @FixedClock
 
 When using Java 8 JSR-310 Date and Time API you should pay attention to making testing current Date/Time as easy as possible. Best way to achieve that (as explained http://stackoverflow.com/questions/24491260/mocking-time-in-java-8s-java-time-api[here]) is to follow 3 simple steps:
+
 . Prefer using `now(Clock clock)` methods over no-args ones, i.e. `ZonedDateTime.now(clock)`
 . Define a `Clock` Bean in your application.
 . Inject it wherever you need it. `neo-starter-springmvc` already provides a `Clock` Bean with UTC TimeZone set.
