@@ -14,7 +14,7 @@ In addition to https://docs.spring.io/spring-boot/docs/1.4.0.M2/reference/htmlsi
 
 ## Testing entry-point
 
-For less boilerplate test classes, 2 meta-annotations exists: `@SpringBootEmbeddedTest` and `@SpringBootMockMvcTest`. They utilizes REST-assured library, which provides same, nice DSL for testing, no matter if you use Spring mocked environment or test as a regular REST HTTP client.
+For less boilerplate test classes, 2 meta-annotations exists: `@SpringBootEmbeddedTest` and `@SpringBootMockMvcTest`. They utilize REST-assured library, which provides same, nice DSL for testing, no matter if you use Spring mocked environment or test as a regular REST HTTP client.
 
 ### `@SpringBootEmbeddedTest`
 
