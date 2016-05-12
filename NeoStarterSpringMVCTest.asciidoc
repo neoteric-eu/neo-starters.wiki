@@ -119,12 +119,12 @@ NOTE: If you mix two kinds of tests, remember of REST-assured proper import stat
 
 ## @FixedClock
 
-When using Java 8 JSR-310 Date and Time API you should pay attention to making testing current Date/Time as easy as possible. Best way to achieve that is to follow 3 simple steps:
-1. Prefer using `now(Clock clock)` methods over no-args ones -- `now()`, (i.e. `ZonedDateTime.now(clock)`)
-2. Define a `Clock` Bean in your application
-3. Inject it wherever you need it. (`neo-starter-springmvc` already provides a `Clock` Bean with UTC TimeZone set)
+When using Java 8 JSR-310 Date and Time API you should pay attention to making testing current Date/Time as easy as possible. Best way to achieve that (as explained http://stackoverflow.com/questions/24491260/mocking-time-in-java-8s-java-time-api[here]) is to follow 3 simple steps:
+. Prefer using `now(Clock clock)` methods over no-args ones, i.e. `ZonedDateTime.now(clock)`
+. Define a `Clock` Bean in your application.
+. Inject it wherever you need it. `neo-starter-springmvc` already provides a `Clock` Bean with UTC TimeZone set.
 
-Then if you need to set current date to a fixed value in your test, all you need to do is to add `@FixedClock` annotation to your test class. It uses introduced in Spring Boot 1.4.0.M2 `@MockBean` mechanism. After annotating your test class, all tests will used mocked `Clock` Bean with a default time set to `"2010-01-10T10:00:00Z"` If you need specific date / time, just provide it as annotation parameter.
+Then if you need to set current date to a fixed value in your test, all you need to do is to add `@FixedClock` annotation to your test class. It uses introduced in Spring Boot 1.4.0.M2 `@MockBean` mechanism. After annotating your test class, all test methods in that class will used mocked `Clock` Bean with a default time set to `"2010-01-10T10:00:00Z"` If you need specific date / time, just provide it as annotation parameter.
 
 It is also possible to override fixed date / time in particular test methods. Just add the `@FixedClock` annotation to the method and provide different value.
 
