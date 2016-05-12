@@ -1,0 +1,8 @@
+# Project Structure
+
+## Dependencies
+
+Two major dependcies which Neo-Starters are built upon are:
+
+- Spring Boot - 1.4.0.M2
+- Spring Cloud - Brixton.RELEASE
