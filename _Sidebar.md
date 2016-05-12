@@ -1,5 +1,5 @@
 * [Introduction](https://github.com/neoteric-eu/neo-starters/wiki)
-* Project structure
+* [Project structure](https://github.com/neoteric-eu/neo-starters/wiki/ProjectStructure)
 * Starters
   * [neo-starter-springmvc](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC)
     * [Exception handling](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#rest-exception-handling)
