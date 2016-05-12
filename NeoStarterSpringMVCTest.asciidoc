@@ -1,0 +1,13 @@
+# neo-starter-springmvc-test
+
+Main starter for REST application testing. Add it as a test dependency to your project.
+It introduces couple of addons in terms of easier testing and mocking.
+
+## Testing libraries
+
+In addition to https://docs.spring.io/spring-boot/docs/1.4.0.M2/reference/htmlsingle/#boot-features-test-scope-dependencies[Spring Boot]'s provided testing libraries, we have included couple more dependencies:
+
+- http://www.jqno.nl/equalsverifier/[EqualsVerifier] -- for thorough testing of your `equals()` and `hashCode()` methods
+- http://pragmatists.github.io/JUnitParams/[JunitParams] -- "`__Parameterised tests that don't suck__`"
+- http://wiremock.org/[WireMock] -- mocking and stubbing external dependencies with an actual HTTP server
+- https://github.com/jayway/rest-assured[REST-assured] -- Testing REST services with easy to use DSL (supports testing with `MockMVC`)
