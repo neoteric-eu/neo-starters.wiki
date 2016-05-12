@@ -9,5 +9,7 @@
   * [neo-starter-springmvc-test](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest)
     * [Testing dependencies](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest#testing-libraries)
     * [Testing entry point](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest#testing-entry-point)
+    * [@FixedClock](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest#fixedclock)
+    * [@WireMock](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest#wiremock)
   * neo-starter-jersey (deprecated)
   * neo-starter-jersey-test (deprecated)
