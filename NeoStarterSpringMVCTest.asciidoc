@@ -119,6 +119,6 @@ NOTE: `@SpringBootMockMvcTest` has a single parameter `print() default false`. I
 
 Abc
 
-## @Wiremock
+## @WireMock
 
 ABC 
