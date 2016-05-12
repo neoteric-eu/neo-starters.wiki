@@ -18,7 +18,7 @@ For less boilerplate code in the test classes, 2 meta-annotations exists: `@Spri
 
 ### 1. `@SpringBootEmbeddedTest`
 
-`@SpringBootEmbeddedTest` is a `@SpringBootTest` annotation that comes with a predefined webEnvironment set to `WebEnvironment.RANDOM_PORT`. It spins up embedded servlet container with 
+`@SpringBootEmbeddedTest` is a `@SpringBootTest` annotation that comes with a predefined webEnvironment set to `WebEnvironment.RANDOM_PORT`. It spins up real servlet environment.
 
 REST-assured configuration is associated with that annotation: It makes REST-assured use Spring Boot's random port and the same `ObjectMapper` as the application under test uses. No need to specify boilerplate REST-assured configuration anymore.
 
