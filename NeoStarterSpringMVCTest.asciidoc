@@ -66,7 +66,7 @@ public class RestAssuredAfterTest {
 
 `@SpringBootMockMvcTest` is analogical to the previous annotation. It's basically a plain `@SpringBootTest` annotation, which starts mocked servlet environment.
 
-In addition it bootstraps REST-assured MockMVC configuration (with `webAppContextSetup()` and sets up `ObjectMapper`).
+In addition it bootstraps https://github.com/jayway/rest-assured/wiki/Usage#spring-mock-mvc-module[REST-assured MockMVC] configuration (with `webAppContextSetup()` and sets up `ObjectMapper`).
 
 [source,java]
 .Before:
