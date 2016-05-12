@@ -113,4 +113,12 @@ public class RestAssuredMockMvcAfterTest {
 }
 ----
 
-NOTE: `@SpringBootMockMvcTest` has a single parameter `print() default false`. If set to true, it adds regular `print()` MockMvc `ResultHandler`  
+NOTE: `@SpringBootMockMvcTest` has a single parameter `print() default false`. If set to true, it adds regular `print()` MockMvc `ResultHandler`
+
+## @FixedClock
+
+Abc
+
+## @Wiremock
+
+ABC 
