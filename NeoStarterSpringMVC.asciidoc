@@ -15,6 +15,10 @@ The starter sets default time zone to UTC and provides `Clock` bean, which https
 Standard ISO formatting is now applied to all date/time types. Invokes `setUseIsoFormat(true)` on 
 JSR-310 `DateTimeFormatter` (was false by default).
 
+### Jackson ZonedDateTime formatter
+
+TBD
+
 ## REST Exception handling
 
 `neo-starter-springmvc- comes with its own implementation of resolving Exceptions (via `RestExceptionResolver` - inspired by
@@ -311,3 +315,15 @@ neostarter:
 ----
 
 will produce: *api/importantResource/anotherprefix/finish*
+
+## Jackson defaults
+
+TBD
+
+## Request tracing
+
+TBD
+
+## Logback configuration
+
+TBD
