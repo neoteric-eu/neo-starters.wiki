@@ -10,6 +10,7 @@
     * [Class name request mapping](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#class-name-aware-request-mapping)
     * [Jackson defaults](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#jackson-defaults)
     * [Request tracing](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#request-tracing)
+    * [Request parameters] (https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#request-parameters)
     * [Logback configuration](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#logback-configuration)
   * [neo-starter-springmvc-test](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest)
     * [Testing dependencies](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest#testing-libraries)
