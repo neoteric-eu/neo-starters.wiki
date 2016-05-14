@@ -229,7 +229,7 @@ which adds JSON `violations` list, ex:
 <4> This violation is a result of a failed field constraint (or class constraint with provided property path). Hence, property is the validated field name.
 <5> Value which did not pass validation rule.
 
-[IMPORTANT]
+[CAUTION]
 ====
 When providing property path in class constraint validator, ie.:
 
@@ -242,6 +242,12 @@ context.buildConstraintViolationWithTemplate("message")
 
 *fieldName* has to be a Java field name (not `@JsonProperty` value)
 ====
+
+## Json annotations
+
+There are JSON meta-annotations available to your convienience. They are built on top of standard `@RequestMapping` annotations, but providing JSON `produces` and `consumes` parameter values:
+
+*`@GetJson` `@PostJson` `@PutJson` `@DeleteJson` `@PatchJson`*
 
 ## Swagger2 support
 
