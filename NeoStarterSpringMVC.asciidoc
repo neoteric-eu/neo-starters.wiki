@@ -124,7 +124,7 @@ When Spring Security is on the classpath, these handlers are available:
 
 NOTE: All of the handlers don't suppress stacktrace by default.
 
-You can disable default handlers by setting `*neostarter.mvc.restErrorHandling.defaultHandlersEnabled=false*`. With default mappers off (they provide `FallbackExceptionHandler`, which binds to `Exception`) if no handler found for given exception `NoExceptionHandlerFoundException` is thrown.
+You can disable default handlers by setting `*neostarter.mvc.errorHandling.defaultHandlersEnabled=false*`. With default mappers off (they provide `FallbackExceptionHandler`, which binds to `Exception`) if no handler found for given exception `NoExceptionHandlerFoundException` is thrown.
 
 For development purposes showing stacktrace in error message can be really helpful. To do that you can use `*server.error.includeStacktrace*` property. If enabled (and the handler doesn't explicitly suppress stacktrace for a given exception) it will add readable stacktrace to the end of the error response:
 
@@ -140,7 +140,7 @@ For development purposes showing stacktrace in error message can be really helpf
   }
 ----
 
-You can fully disable REST Exception handling behaviour with `*neostarter.mvc.restErrorHandling.enabled=false*`
+You can fully disable REST Exception handling behaviour with `*neostarter.mvc.errorHandling.enabled=false*`
 
 ## Bean validation
 
