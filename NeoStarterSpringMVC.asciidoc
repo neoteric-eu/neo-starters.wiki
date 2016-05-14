@@ -46,7 +46,7 @@ public class FallbackExceptionHandler implements RestExceptionHandler<Exception>
     public static final String FALLBACK_ERROR_MSG = "Unknown error";
 
     @Override
-    public Object errorMessage(Exception exception, HttpServletRequest request) { // <2>
+    public Object errorMessage(Exception ex, HttpServletRequest req) { // <2>
         return FALLBACK_ERROR_MSG;
     }
 }
@@ -58,8 +58,16 @@ It is possible to add additional fields to error message. To do that you need to
 
 [source,java]
 ----
-    default Map<String, Object> additionalInfo(T exception, HttpServletRequest request) {
+    default Map<String, Object> additionalInfo(T ex, HttpServletRequest req) {
         return null;
+    }
+----
+
+If you need you can further customize `HttpServletResponse` (adding headers etc.) by overriding default `RestExceptionHandler` `customizeResponse` method:
+
+[source,java]
+----
+    default void customizeResponse(T ex, HttpServletRequest req, HttpServletResponse resp) {
     }
 ----
 
