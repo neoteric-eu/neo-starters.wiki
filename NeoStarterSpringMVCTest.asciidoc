@@ -133,4 +133,8 @@ NOTE: To properly use this feature, you always have to annotate test class in th
 
 ## @WireMock
 
-ABC 
+Integration tests of external dependencies very often introduce some kind of hard mocking of the call, leaving some uncertainty about how the code would behave in production environment (is the HTTP connection created properly, how is the code dealing with unexpected results like timeouts or malformed responses, etc.)
+
+Hence, we are strong believers that at least some integration tests would cover the HTTP calls as well. WireMock  is a nice library for stubbing and mocking external dependencies. It spawns actual HTTP server to serve mocked responses.
+
+`neo-starter-spring-mvc` adds Spring Cloud's Feign (along with Hystrix and Ribbon) for making HTTP calls. And this is our preferred way to do that. 
