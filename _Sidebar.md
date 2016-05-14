@@ -2,6 +2,7 @@
 * [Project structure](https://github.com/neoteric-eu/neo-starters/wiki/ProjectStructure)
 * Starters
   * [neo-starter-springmvc](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC)
+    * [Default time zone](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#default-time-zone)
     * [Exception handling](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#rest-exception-handling)
     * [Bean validation](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#bean-validation)
     * [Swagger support](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#swagger2-support)
