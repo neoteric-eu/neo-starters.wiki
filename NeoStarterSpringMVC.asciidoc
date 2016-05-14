@@ -105,6 +105,24 @@ Starter provides default handlers for common exceptions.
 |ERROR
 |false
 
+|`HttpMediaTypeNotSupportedExceptionHandler`
+|`HttpMediaTypeNotSupportedException`
+|415
+|ERROR
+|false
+
+|`HttpMediaTypeNotAcceptableExceptionHandler`
+|`HttpMediaTypeNotAcceptableException`
+|406
+|ERROR
+|false
+
+|`HttpRequestMethodNotSupportedExceptionHandler`
+|`HttpRequestMethodNotSupportedException`
+|405
+|ERROR
+|false
+
 |`IllegalArgumentExceptionHandler`
 |`IllegalArgumentException`
 |400
