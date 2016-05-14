@@ -7,7 +7,7 @@
     * [Bean validation](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#bean-validation)
     * [Json annotations](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#json-annotations)
     * [Swagger support](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#swagger2-support)
-    * [Class name RequestMapping](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#class-name-aware-request-mapping)
+    * [Class name request mapping](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#class-name-aware-request-mapping)
     * [Jackson defaults](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#jackson-defaults)
     * [Request tracing](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#request-tracing)
     * [Logback configuration](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#logback-configuration)
