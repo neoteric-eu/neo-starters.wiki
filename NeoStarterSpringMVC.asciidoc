@@ -148,6 +148,24 @@ When Spring Security is on the classpath, these handlers are available:
 |true
 |===
 
+There are also 2 abstract exceptions accompanied with Exception handlers. They can be used for common situations where a resource is not found or is in conflict. You can extend them for your particular resources.
+
+|===
+|Handler class |Exception type |HTTP Status |Log Level| Suppress exception
+
+|`ResourceNotFoundExceptionHandler`
+|`ResourceNotFoundException`
+|404
+|ERROR
+|false
+
+|`ResourceConflictExceptionHandler`
+|`ResourceConflictException`
+|409
+|ERROR
+|false
+|===
+
 NOTE: All of the handlers don't suppress stacktrace by default.
 
 You can disable default handlers by setting `*neostarter.mvc.errorHandling.defaultHandlersEnabled=false*`. With default mappers off (they provide `FallbackExceptionHandler`, which binds to `Exception`) if no handler found for given exception `NoExceptionHandlerFoundException` is thrown.
