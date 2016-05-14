@@ -6,10 +6,11 @@ MVC, Handling Java 8 Date Time (JSR-310), etc.
 
 ## Default time zone
 
+The starter sets default time zone to UTC and provides `Clock` bean, which https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest#fixedclock[should be used] for current time references.
 
 ## REST Exception handling
 
-Spring MVC NeoStarter comes with its own implementation of resolving Exceptions (via `RestExceptionResolver` - inspired by
+`neo-starter-springmvc- comes with its own implementation of resolving Exceptions (via `RestExceptionResolver` - inspired by
 https://github.com/jirutka/spring-rest-exception-handler/[Spring Rest Exception Handler project]).
 General concept is to map exceptions thrown by the application to a standardized JSON response, as below:
 [source,json]
