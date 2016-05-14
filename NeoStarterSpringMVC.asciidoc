@@ -13,7 +13,7 @@ The starter sets default time zone to UTC and provides `Clock` bean, which https
 ### Date / time formatter
 
 Standard ISO formatting is now applied to all date/time types. Invokes `setUseIsoFormat(true)` on 
-JSR-310 `DateTimeFormatter`. (was false by default)
+JSR-310 `DateTimeFormatter` (was false by default).
 
 ## REST Exception handling
 
