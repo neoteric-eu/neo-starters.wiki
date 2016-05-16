@@ -422,4 +422,20 @@ RequestParameters module can be further used to automatically build queries to d
 
 ## Logback configuration
 
-TBD
+`neo-starter-springmvc` provides convenient defaults for Logback configuration. For production it has few modifications over standard Spring Boot ones:
+
+* Adds time based rolling policy, which specifies daily rollovers, with single log file of 100MB maximum size and maximum history of 30 days - `<fileNamePattern>${LOG_FILE}.%d{yyyy-MM-dd}.%i</fileNamePattern>`
+* Adds `REQUEST_ID` parameter for console and file log patterns (used for request tracing)
+* Sets default root level to `DEBUG` and suppress many of third party libraries level to `INFO`
+
+To use it, just include `*com/neoteric/starter/logback-defaults.xml*` in your your `logback.xml` configuration file, example:
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="com/neoteric/starter/logback-defaults.xml"/>
+</configuration>
+----
+
+There is a similar configuration or test scope (without file appender). To use it include `*com/neoteric/starter/logback-test-defaults.xml*` in your your `logback-test.xml` configuration file.
