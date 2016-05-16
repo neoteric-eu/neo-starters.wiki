@@ -379,6 +379,10 @@ It also can be sorted by multiple fields, which requires specifing the order of 
 
 Pagination defined as integers
 
+
+RequestParameters project can be further used to automatically build queries to databases. 
+An example of such application is neo-starter-mongo, which builds Criteria object for mongoDB find query.
+
 ## Logback configuration
 
 TBD
