@@ -341,18 +341,28 @@ It can be interpretated as: give me only those resources where 'name' startsWith
 
 Filters are automatically parsed for every http request, and they are accessible though static ThreadLocal class *'RequestParametersHolder'*.
 
-*Filters*
+### Filters
 
 There are several operators that can be applied to filters:
 
-* '*$eq*' - equality - {"name":{"$eq":"John"}}
-* '*$neq*' - not equal - {"name":{"$neq":"John"}}
-* '*$lt*' - less than- {"count":{"$lt":4}}
-* '*$lte*' - less than equal- {"count":{"$lte":4}} 
-* '*$gt*' - greater than- {"count":{"$gt:4}} 
-* '*$gte*' - greater than equal- {"count":{"$gte":4}} 
-* '*$in (array)*' - in- {"name":{"$in":["John", "Bob"]}} 
-* '*$nin (array)*' - not in- {"name":{"$nin":["John", "Bob"]}} 
+|===
+|Filter|Description|Example
+
+|`ResourceNotFoundExceptionHandler`
+|`ResourceNotFoundException`
+|404
+|ERROR
+|false
+
+|===
+* '*$eq*' - equality - `{"name":{"$eq":"John"}}`
+* '*$neq*' - not equal - `{"name":{"$neq":"John"}}`
+* '*$lt*' - less than - `{"count":{"$lt":4}}`
+* '*$lte*' - less than equal- `{"count":{"$lte":4}}`
+* '*$gt*' - greater than - `{"count":{"$gt:4}}`
+* '*$gte*' - greater than equal- {"count":{"$gte":4}}`
+* '*$in (array)*' - in - `{"name":{"$in":["John", "Bob"]}}` 
+* '*$nin (array)*' - not in - {"name":{"$nin":["John", "Bob"]}}`
 * '*$all (array)*' - have all elements on list - {"tags":{"$all":["Neoteric", "Java"]}} 
 * '*$startsWith*' - startsWith (case insensitive)- {"name":{"$startsWith":"Jo"}} 
 * '*$regex*' - full regex(case insensitive)- {"name":{"$regex":"Jo"}} 
@@ -360,29 +370,29 @@ There are several operators that can be applied to filters:
 By default if there is more than one expression, they should be "AND-ed". 
 There also exist logicalOperator "$or" which can be applied to fields: 
 
-"$or":{"name":{"$eq":"John"},"last":{"$eq":"Doe"}}
+`"$or":{"name":{"$eq":"John"},"last":{"$eq":"Doe"}}`
 
 and field values:
 
-{"name":{"$or":{"$startsWith":"J"},"$nin":["$John":"Jake"]}}
+`{"name":{"$or":{"$startsWith":"J"},"$nin":["$John":"Jake"]}}`
 
-*Sort*
+### Sort
 
-Sort definition should contain field name and value: asc/desc i.e.
-{"myField": "asc"}
+Sort definition should contain field name and value: asc / desc i.e.:
+`{"myField": "asc"}`
 
-It also can be sorted by multiple fields, which requires specifing the order of fields i.e.
+It also can be sorted by multiple fields, which requires specifing the order of fields i.e.:
 
-{"name": "asc","last": "desc","$order": ["name","last"]}
+`{"name": "asc","last": "desc","$order": ["name","last"]}`
 
-*First & pageSize*
+### First & pageSize
 
 Pagination defined as integers
 
-*Query build tool*
+### Query build tool
 
-RequestParameters project can be further used to automatically build queries to databases. 
-An example of such application is *'neo-starter-mongo'*, which builds Criteria object for mongoDB find query.
+RequestParameters module can be further used to automatically build queries to databases. 
+`neo-starter-mongodb` is such an example. It builds whole Criteria object for Mongo DB find query, basing on Request Parameters.
 
 ## Logback configuration
 
