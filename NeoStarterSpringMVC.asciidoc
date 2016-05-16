@@ -17,7 +17,7 @@ JSR-310 `DateTimeFormatter` (was false by default).
 
 ### Jackson ZonedDateTime formatter
 
-Jackson's default format for `ZonedDateTime` objects is set to `DateTimeFormatter.ISO_INSTANT`. To change the default, please provide `DateTimeFormatter` Bean named *com.neoteric.starter.jackson-jsr310-dateFormat*, i.e.:
+Jackson's default format for `ZonedDateTime` objects is set to `*DateTimeFormatter.ISO_INSTANT*`. To change the default, please provide `DateTimeFormatter` Bean named *com.neoteric.starter.jackson-jsr310-dateFormat*, i.e.:
 
 [source,java]
 ----
@@ -326,14 +326,32 @@ will produce: *api/importantResource/anotherprefix/finish*
 
 ## Jackson defaults
 
-TBD
+Couple of additional configuration parameters is set by the starter:
+
+[source,properties]
+----
+spring.jackson.serialization.indent_output=true
+spring.jackson.serialization.write_dates_as_timestamps=false
+spring.jackson.time-zone=UTC
+----
+
+## Feign client
+
+Feign is our tool we chose to make external HTTP calls. If you decide to use Feign you can control the level of logging Feign does by setting `*neostarter.feign.loggerLevel*` parameter (defaults to BASIC). Valid options are: 
+
+     *  NONE - No logging.
+     *  BASIC - Log only the request method and URL and the response status code and execution time.
+     *  HEADERS - Log the basic information along with request and response headers.
+     *  FULL - Log the headers, body, and metadata for both requests and responses.
 
 ## Request tracing
 
-TBD
+To be able to trace single business action spanned over couple of services we augment request calls and add `REQUEST_ID` request header. It is propagated via MDC ('REQUEST_ID' key) and applied to two client mechanisms:
+
+* `Feign` - if Feign is available `RequestIdAppendInterceptor` is being added to Feign interceptors.
+* `RestTemplate` - all Rest Templates initialized on application start up will be provided with `RestTemplateRequestIdInterceptor`.
 
 ## Request parameters
-
 
 Starters provides access to request parameters that should be applied to GET request. Parameters are:
 
