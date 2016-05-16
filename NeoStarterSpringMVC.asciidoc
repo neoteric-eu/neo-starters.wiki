@@ -17,7 +17,16 @@ JSR-310 `DateTimeFormatter` (was false by default).
 
 ### Jackson ZonedDateTime formatter
 
-TBD
+Jackson's default format for `ZonedDateTime` objects is set to `DateTimeFormatter.ISO_INSTANT`. To change the default, please provide `DateTimeFormatter` Bean named *com.neoteric.starter.jackson-jsr310-dateFormat*, i.e.:
+
+[source,java]
+----
+@Bean(name = JACKSON_JSR310_DATE_FORMAT)
+@ConditionalOnMissingBean(name = "com.neoteric.starter.jackson-jsr310-dateFormat")
+public DateTimeFormatter dateTimeFormatter() {
+    return DateTimeFormatter.ISO_DATE;
+}
+---
 
 ## REST Exception handling
 
@@ -339,7 +348,7 @@ http://my.domain.xy/api/v1/resources?filters={"name":{"$startsWith":"John"},"sta
 
 It can be interpretated as: give me only those resources where 'name' startsWith "John" and 'status' is "ACTIVE", sort results by 'name' and return 10 elements starting from index 20.
 
-Filters are automatically parsed for every http request, and they are accessible though static ThreadLocal class *'RequestParametersHolder'*.
+Filters are automatically parsed for every HTTP request, and they are accessible through *'RequestParametersHolder'* `ThreadLocal` class.
 
 ### Filters
 
