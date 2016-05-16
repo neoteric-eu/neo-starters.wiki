@@ -21,12 +21,11 @@ Jackson's default format for `ZonedDateTime` objects is set to `DateTimeFormatte
 
 [source,java]
 ----
-@Bean(name = JACKSON_JSR310_DATE_FORMAT)
-@ConditionalOnMissingBean(name = "com.neoteric.starter.jackson-jsr310-dateFormat")
+@Bean(name = "com.neoteric.starter.jackson-jsr310-dateFormat")
 public DateTimeFormatter dateTimeFormatter() {
     return DateTimeFormatter.ISO_DATE;
 }
----
+----
 
 ## REST Exception handling
 
