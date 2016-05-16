@@ -382,7 +382,7 @@ Pagination defined as integers
 *Query build tool*
 
 RequestParameters project can be further used to automatically build queries to databases. 
-An example of such application is neo-starter-mongo, which builds Criteria object for mongoDB find query.
+An example of such application is *'neo-starter-mongo'*, which builds Criteria object for mongoDB find query.
 
 ## Logback configuration
 
