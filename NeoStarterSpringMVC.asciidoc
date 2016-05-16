@@ -348,19 +348,22 @@ There are several operators that can be applied to filters:
 |===
 |Filter|Description|Example
 
-|`ResourceNotFoundExceptionHandler`
-|`ResourceNotFoundException`
-|404
-|ERROR
-|false
+|*$eq*
+|equality
+|`{"name":{"$eq":"John"}}`
 
+|*$neq*
+|not equal
+|`{"name":{"$neq":"John"}}`
+
+|*$lt*
+|less than
+|`{"count":{"$lt":4}}`
 |===
-* '*$eq*' - equality - `{"name":{"$eq":"John"}}`
-* '*$neq*' - not equal - `{"name":{"$neq":"John"}}`
-* '*$lt*' - less than - `{"count":{"$lt":4}}`
+
 * '*$lte*' - less than equal- `{"count":{"$lte":4}}`
 * '*$gt*' - greater than - `{"count":{"$gt:4}}`
-* '*$gte*' - greater than equal- {"count":{"$gte":4}}`
+* '*$gte*' - greater than equal - {"count":{"$gte":4}}`
 * '*$in (array)*' - in - `{"name":{"$in":["John", "Bob"]}}` 
 * '*$nin (array)*' - not in - {"name":{"$nin":["John", "Bob"]}}`
 * '*$all (array)*' - have all elements on list - {"tags":{"$all":["Neoteric", "Java"]}} 
