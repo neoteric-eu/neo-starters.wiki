@@ -9,6 +9,7 @@
     * [Swagger support](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#swagger2-support)
     * [Class name request mapping](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#class-name-aware-request-mapping)
     * [Jackson defaults](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#jackson-defaults)
+    * [Feign client](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#feign-client)
     * [Request tracing](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#request-tracing)
     * [Request parameters] (https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#request-parameters)
     * [Logback configuration](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#logback-configuration)
