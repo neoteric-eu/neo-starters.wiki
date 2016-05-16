@@ -329,8 +329,8 @@ TBD
 
 Starters provides access to request parameters that should be applied to GET request. Parameters are:
 
-* `*filters*` - field filtering
-* `*sort*` - sort definition
+* `*filters*` - field filtering represented as json object
+* `*sort*` - sort definition represented as json object
 * `*first*` - index of first element to be returned
 * `*pageSize*` - number of elements to be returned
 
@@ -340,6 +340,8 @@ http://my.domain.xy/api/v1/resources?filters={"name":{"$startsWith":"John"},"sta
 It can be interpretated as: give me only those resources where 'name' startsWith "John" and 'status' is "ACTIVE", sort results by 'name' and return 10 elements starting from index 20.
 
 Filters are automatically parsed for every http request, and they are accessible though static ThreadLocal class *'RequestParametersHolder'*.
+
+*Filters*
 
 There are several operators that can be applied to filters:
 
@@ -364,6 +366,18 @@ and field values:
 
 {"name":{"$or":{"$startsWith":"J"},"$nin":["$John":"Jake"]}}
 
+*Sort*
+
+Sort definition should contain field name and value: asc/desc i.e.
+{"myField": "asc"}
+
+It also can be sorted by multiple fields, which requires specifing the order of fields i.e.
+
+{"name": "asc","last": "desc","$order": ["name","last"]}
+
+*First & pageSize*
+
+Pagination defined as integers
 
 ## Logback configuration
 
