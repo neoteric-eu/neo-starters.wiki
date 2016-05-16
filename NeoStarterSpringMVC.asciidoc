@@ -326,7 +326,44 @@ TBD
 
 ## Request parameters
 
-TBD
+
+Starters provides access to request parameters that should be applied to GET request. Parameters are:
+
+* `*filters*` - field filtering
+* `*sort*` - sort definition
+* `*first*` - index of first element to be returned
+* `*pageSize*` - number of elements to be returned
+
+Example request can look like:
+http://my.domain.xy/api/v1/resources?filters={"name":{"$startsWith":"John"},"status":{"$eq":"ACTIVE"}}&sort={"name":"asc"}&first=20&pageSize=10
+
+It can be interpretated as: give me only those resources where 'name' startsWith "John" and 'status' is "ACTIVE", sort results by 'name' and return 10 elements starting from index 20.
+
+Filters are automatically parsed for every http request, and they are accessible though static ThreadLocal class *'RequestParametersHolder'*.
+
+There are several operators that can be applied to filters:
+
+* '*$eq*' - equality - {"name":{"$eq":"John"}}
+* '*$neq*' - not equal - {"name":{"$neq":"John"}}
+* '*$lt*' - less than- {"count":{"$lt":4}}
+* '*$lte*' - less than equal- {"count":{"$lte":4}} 
+* '*$gt*' - greater than- {"count":{"$gt:4}} 
+* '*$gte*' - greater than equal- {"count":{"$gte":4}} 
+* '*$in (array)*' - in- {"name":{"$in":["John", "Bob"]}} 
+* '*$nin (array)*' - not in- {"name":{"$nin":["John", "Bob"]}} 
+* '*$all (array)*' - have all elements on list - {"tags":{"$all":["Neoteric", "Java"]}} 
+* '*$startsWith*' - startsWith (case insensitive)- {"name":{"$startsWith":"Jo"}} 
+* '*$regex*' - full regex(case insensitive)- {"name":{"$regex":"Jo"}} 
+
+By default if there is more than one expression, they should be "AND-ed". 
+There also exist logicalOperator "$or" which can be applied to fields: 
+
+"$or":{"name":{"$eq":"John"},"last":{"$eq":"Doe"}}
+
+and field values:
+
+{"name":{"$or":{"$startsWith":"J"},"$nin":["$John":"Jake"]}}
+
 
 ## Logback configuration
 
