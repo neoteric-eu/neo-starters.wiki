@@ -359,16 +359,39 @@ There are several operators that can be applied to filters:
 |*$lt*
 |less than
 |`{"count":{"$lt":4}}`
-|===
 
-* '*$lte*' - less than equal- `{"count":{"$lte":4}}`
-* '*$gt*' - greater than - `{"count":{"$gt:4}}`
-* '*$gte*' - greater than equal - {"count":{"$gte":4}}`
-* '*$in (array)*' - in - `{"name":{"$in":["John", "Bob"]}}` 
-* '*$nin (array)*' - not in - {"name":{"$nin":["John", "Bob"]}}`
-* '*$all (array)*' - have all elements on list - {"tags":{"$all":["Neoteric", "Java"]}} 
-* '*$startsWith*' - startsWith (case insensitive)- {"name":{"$startsWith":"Jo"}} 
-* '*$regex*' - full regex(case insensitive)- {"name":{"$regex":"Jo"}} 
+|*$lte*
+|less than or equal
+|`{"count":{"$lte":4}}`
+
+|*$gt*
+|greater than
+|`{"count":{"$gt":4}}`
+
+|*$gte*
+|greater than or equal
+|`{"count":{"$gte":4}}`
+
+|*$in (array)*
+|in
+|`{"name":{"$in":["John", "Bob"]}}`
+
+|*$nin (array)*
+|not in
+|`{"name":{"$nin":["John", "Bob"]}}`
+
+|*$all (array)*
+|have all elements in list
+|`{"tags":{"$all":["Neoteric", "Java"]}}`
+
+|*$startsWith*
+| Starts with regexp (case insensitive)
+|`{"name":{"$startsWith":"Jo"}}`
+
+|*$regex*
+| Full regexp (case insensitive)
+|`{"name":{"$regex":"Jo"}}`
+|===
 
 By default if there is more than one expression, they should be "AND-ed". 
 There also exist logicalOperator "$or" which can be applied to fields: 
