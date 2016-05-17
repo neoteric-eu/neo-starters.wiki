@@ -294,11 +294,15 @@ To achieve there is a meta-annotation available called `*@ApiController*`. It is
 | If there is no `prefix()` specified on `@ApiController` use this one. Defaults to none.
 
 | `neostarter.mvc.resources.classNamePattern`
-| Specifies how class name should be parsed to create API resource name:
-Abc
+| Specifies how class name should be parsed to create API resource name. Provide class name with '*?*' special character for marking the resource name. Example:
+
+Given class name: *SomeReservationTypeEndpoint* and class name pattern: *Some?Endpoint* +
+Results in: */reservation-type/* prefix for `SomeReservationTypeEndpoint` methods.
+--
  
 | `neostarter.mvc.resources.caseFormat`
 | In which case format the API resource name should be created. Takes Guava's `CaseFormat` type. Hence following options are possible: *LOWER_HYPHEN*, *LOWER_UNDERSCORE*, *LOWER_CAMEL*, *UPPER_CAMEL*, *UPPER_UNDERSCORE*. Defaults to *LOWER_HYPHEN*
+|===
 
 provide map property called `*neostarter.mvc.classSuffixToPrefix*`, where key is a class suffix
 (case sensitive) and prefix which should be added to the mapped URL, ex:
