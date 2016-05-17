@@ -282,12 +282,23 @@ To disable Swagger use `*neostarter.swagger.enabled=false*`
 To avoid assigning same `@RequestMapping` on particular classes you can provide class name patterns
 the mapping should follow. It is helpful i.e., when you want expose your business API with a given prefix.
 
-To achieve there is a meta-annotation available called `*@ApiController*`. It is correlated with couple of configuration options:
+To achieve there is a meta-annotation available called `*@ApiController*`. It is correlated with a couple of configuration options:
 
-* `neostarter.mvc.api.path`
-* `neostarter.mvc.resources.defaultPrefix`
-* `neostarter.mvc.resources.caseFormat`
-* `neostarter.mvc.resources.classNamePattern`
+|===
+|Property|Description
+
+| `neostarter.mvc.api.path`
+| Prefix path for your business API endpoints
+ 
+| `neostarter.mvc.resources.defaultPrefix`
+| If there is no `prefix()` specified on `@ApiController` use this one. Defaults to none.
+
+| `neostarter.mvc.resources.classNamePattern`
+| Specifies how class name should be parsed to create API resource name:
+Abc
+ 
+| `neostarter.mvc.resources.caseFormat`
+| In which case format the API resource name should be created. Takes Guava's `CaseFormat` type. Hence following options are possible: *LOWER_HYPHEN*, *LOWER_UNDERSCORE*, *LOWER_CAMEL*, *UPPER_CAMEL*, *UPPER_UNDERSCORE*. Defaults to *LOWER_HYPHEN*
 
 provide map property called `*neostarter.mvc.classSuffixToPrefix*`, where key is a class suffix
 (case sensitive) and prefix which should be added to the mapped URL, ex:
