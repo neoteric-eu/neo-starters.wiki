@@ -285,22 +285,22 @@ the mapping should follow. It is helpful i.e., when you want expose your busines
 To achieve there is a meta-annotation available called `*@ApiController*`. It is correlated with a couple of configuration options:
 
 |===
-|Property|Description
+|Property (prefixed *neostarter.mvc*)|Description
 
-| `neostarter.mvc.api.path`
+| `*api.path*`
 | Prefix path for your business API endpoints
  
-| `neostarter.mvc.resources.defaultPrefix`
+| `*resources.defaultPrefix*`
 | If there is no `prefix()` specified on `@ApiController` use this one. Defaults to none.
 
-| `neostarter.mvc.resources.classNamePattern`
+| `*resources.classNamePattern*`
 | Specifies how class name should be parsed to create API resource name. Provide class name with '*?*' special character for marking the resource name. Example:
 
-Given class name: *SomeReservationTypeEndpoint* and class name pattern: *Some?Endpoint* +
+Given class name: *SomeReservationTypeEndpoint* +
+and class name pattern: *Some?Endpoint* +
 Results in: */reservation-type/* prefix for `SomeReservationTypeEndpoint` methods.
---
  
-| `neostarter.mvc.resources.caseFormat`
+| `resources.caseFormat`
 | In which case format the API resource name should be created. Takes Guava's `CaseFormat` type. Hence following options are possible: *LOWER_HYPHEN*, *LOWER_UNDERSCORE*, *LOWER_CAMEL*, *UPPER_CAMEL*, *UPPER_UNDERSCORE*. Defaults to *LOWER_HYPHEN*
 |===
 
