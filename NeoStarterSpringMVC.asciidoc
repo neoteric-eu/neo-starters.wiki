@@ -379,8 +379,6 @@ Starters provides access to request parameters that should be applied to GET req
 * `*sort*` - sort definition represented as json object
 * `*first*` - index of first element to be returned
 * `*pageSize*` - number of elements to be returned
-
-
 Example request can look like:
 `http://my.domain.xy/api/v1/resources?filters={"name":{"$startsWith":"John"},"status":{"$eq":"ACTIVE"}}&sort={"name":"asc"}&first=20&pageSize=10`
 
