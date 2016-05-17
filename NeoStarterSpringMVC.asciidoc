@@ -282,12 +282,12 @@ To disable Swagger use `*neostarter.swagger.enabled=false*`
 To avoid assigning same `@RequestMapping` on particular classes you can provide class name patterns
 the mapping should follow. It is helpful i.e., when you want expose your business API with a given prefix.
 
-To achieve there is a meta-annotation available called `*@ApiController*`. It is correlated with a couple of configuration options:
+To achieve that there is a meta-annotation called `*@ApiController*` (wraps `@RestController` annotation). It is correlated with a couple of configuration options:
 
 |===
-|Property (prefixed *neostarter.mvc*)|Description
+|Property (prefixed *neostarter.mvc.api*)|Description
 
-| `*api.path*`
+| `*path*`
 | Prefix path for your business API endpoints
  
 | `*resources.defaultPrefix*`
@@ -300,51 +300,49 @@ Given class name: *SomeReservationTypeEndpoint* +
 and class name pattern: *Some?Endpoint* +
 Results in: */reservation-type/* prefix for `SomeReservationTypeEndpoint` methods.
  
-| `resources.caseFormat`
+| `*resources.caseFormat*`
 | In which case format the API resource name should be created. Takes Guava's `CaseFormat` type. Hence following options are possible: *LOWER_HYPHEN*, *LOWER_UNDERSCORE*, *LOWER_CAMEL*, *UPPER_CAMEL*, *UPPER_UNDERSCORE*. Defaults to *LOWER_HYPHEN*
 |===
 
-provide map property called `*neostarter.mvc.classSuffixToPrefix*`, where key is a class suffix
-(case sensitive) and prefix which should be added to the mapped URL, ex:
+Example controller class:
 
-[source,yml]
-.application.yml
-----
-neostarter:
-  mvc:
-    class-suffix-to-prefix:
-      Api: /api
-----
-
-That would maps the Controller's `get()` method:
 [source,java]
 ----
-@RestController
-@RequestMapping("/anotherPrefix")
-public class ImportantResourceApi {
+@ApiController
+@RequestMapping("/mapping")
+public class AppointmentTypeController {
 
-    @GetMapping("/finish")
-    public void get() {
+    @GetMapping("/hello")
+    public String hello() {
+        return "hi";
     }
-
 }
 ----
 
-to a URL: */api/important-resource/anotherprefix/finish*, where `important-resource` name can be generated in
-several ways. It's backed by Guava's
-`http://docs.guava-libraries.googlecode.com/git/javadoc/com/google/common/base/CaseFormat.html[CaseFormat]`,
- the default is `CaseFormat.LOWER_HYPHEN`. To change that provide `neostarter.mvc.caseFormat` property, ex:
-[source,yml]
-.application.yml
+would fulfill given test:
+
+[source,java]
 ----
-neostarter:
-  mvc:
-    class-suffix-to-prefix:
-      Api: /api
-    case-format: lower_underscore
+@RunWith(SpringRunner.class)
+@SpringBootMockMvcTest(properties =
+        {"neostarter.mvc.api.path=/api",
+                "neostarter.mvc.api.resources.defaultPrefix=/v1",
+                "neostarter.mvc.api.resources.classNamePattern=?Controller",
+                "neostarter.mvc.api.resources.caseFormat=LOWER_UNDERSCORE"})
+public class ClassNamingTest {
+
+    @Test
+    public void test() throws Exception {
+        get("/api/v1/appointment_type/mapping/hello")
+                .then()
+                .statusCode(200);
+    }
+}
 ----
 
-will produce: *api/importantResource/anotherprefix/finish*
+If you add `@ApiController` parameter as follows:
+`@ApiController(prefix="/v2")`
+it would map to */api/v2/appointment_type/mapping/hello*
 
 ## Jackson defaults
 
