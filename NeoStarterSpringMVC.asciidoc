@@ -381,7 +381,7 @@ Starters provides access to request parameters that should be applied to GET req
 * `*pageSize*` - number of elements to be returned
 
 Example request can look like:
-http://my.domain.xy/api/v1/resources?filters={"name":{"$startsWith":"John"},"status":{"$eq":"ACTIVE"}}&sort={"name":"asc"}&first=20&pageSize=10
+ http://my.domain.xy/api/v1/resources?filters={"name":{"$startsWith":"John"},"status":{"$eq":"ACTIVE"}}&sort={"name":"asc"}&first=20&pageSize=10
 
 It can be interpretated as: give me only those resources where 'name' startsWith "John" and 'status' is "ACTIVE", sort results by 'name' and return 10 elements starting from index 20.
 
