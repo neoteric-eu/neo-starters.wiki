@@ -27,7 +27,7 @@ public class User{
 }
 ~~~~
 
-Using @RabbitEntity class is matched by annotation value ("User" in example) and class name & path is irrelevant
+Using @RabbitEntity class is matched by annotation value ("User" in example) and class name & path is irrelevant. It's recommended to specify base project package to scan for @RabbitEntities (to not scan the whole class path). It can be specified with config value: "neostarter.rabbitmq.packagesToScan"
 
 
 ## Retry policies
@@ -87,4 +87,15 @@ public class CreatedUserListener {
     }
 
 }
+~~~~
+
+~~~~
+spring:
+  rabbitmq:
+    port: 5672
+    host: localhost
+neostarter:
+  rabbitmq:
+    packagesToScan: com.neoteric.appName
+    retryMessageTTL: 900000
 ~~~~
