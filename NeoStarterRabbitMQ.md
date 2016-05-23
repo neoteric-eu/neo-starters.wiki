@@ -4,8 +4,8 @@ Enables and preconfigures RabbitMQ. Introduces @RabbitEntity and RetryPolicies f
 
 ## @RabbitEntity
 
-By deafult RabbitMQ is able to serialize/deserialize entities by their full name (package name with class name).
-In microservices environment it would be annoying if classes would have to have same name & path in different projects, and for that reason @RabbitEntity annotation was introduced.
+Using @RabbitEntity class is matched by annotation value - "user" in example (by default RabbitMQ matches by class name & path which can be very inconvinient having multiple projects). It's recommended to specify base project package to scan for @RabbitEntities (to not scan the whole class path). It can be specified with config value: "neostarter.rabbitmq.packagesToScan"
+
 
 Example:
 ~~~~
@@ -27,7 +27,7 @@ public class User{
 }
 ~~~~
 
-Using @RabbitEntity class is matched by annotation value ("user" in example) and class name & path is irrelevant. It's recommended to specify base project package to scan for @RabbitEntities (to not scan the whole class path). It can be specified with config value: "neostarter.rabbitmq.packagesToScan"
+
 
 
 ## Retry policies
