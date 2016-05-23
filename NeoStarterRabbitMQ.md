@@ -36,6 +36,7 @@ By default message is redelivered twice (received 3 times in total). Delay betwe
 
 ## Examples
 
+~~~~
 @Service
 public class JobOfferPublisher {
 
@@ -62,5 +63,5 @@ public class JobOfferPublisher {
         rabbitTemplate.sendJson(EXCHANGE_NAME, ROUTING_KEY, resourceEvent);
     }
 }
-
+~~~~
 B2
