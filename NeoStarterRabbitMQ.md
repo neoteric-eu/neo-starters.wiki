@@ -1,11 +1,30 @@
-# NeoStarterRabbitMQ
+# neo-starter-rabbitMQ
 
-Main starter for REST application development. It comprises of several
-enhancements over plain Spring Boot defaults in areas such as: Jackson,
-MVC, Handling Java 8 Date Time (JSR-310), etc.
+Enables and preconfigures RabbitMQ. Introduces @RabbitEntity and RetryPolicies for usability.
 
-## Header1
+## @RabbitEntity
 
+By deafult RabbitMQ is able to serialize/deserialize entities by their full name (package name with class name).
+In microservices environment it would be annoying if classes would have to have same name & path in different projects, and for that reason @RabbitEntity annotation was introduced.
+
+Example:
+~~~~
+@Value
+@Builder(toBuilder = true)
+@RabbitEntity("user")
+public class User{
+    
+    @JsonProperty("email)
+    String email;
+
+    @JsonPOJOBuilder(withPrefix = "")
+    public static class UserBuilder{
+
+         @JsonProperty("email)
+         String email;
+    }
+}
+~~~~
 ### A
 
 A1
