@@ -26,3 +26,4 @@
     * [Testing entry point](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest#testing-entry-point)
   * neo-starter-jersey (deprecated)
   * neo-starter-jersey-test (deprecated)
+  * [neo-starter-rabbit](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ)
