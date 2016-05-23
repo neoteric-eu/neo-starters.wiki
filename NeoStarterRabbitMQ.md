@@ -36,7 +36,7 @@ By default message is redelivered twice (received 3 times in total). Delay betwe
 
 ## Examples
 
-Publisher:
+###Publisher:
 ~~~~
 @Service
 public class UserPublisher {
@@ -60,7 +60,7 @@ public class UserPublisher {
 }
 ~~~~
 
-Listener:
+###Listener:
 ~~~~
 @Service
 public class CreatedUserListener {
@@ -91,7 +91,7 @@ public class CreatedUserListener {
 }
 ~~~~
 
-Config:
+###Config:
 ~~~~
 spring:
   rabbitmq:
