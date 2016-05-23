@@ -32,17 +32,17 @@ Using @RabbitEntity class is matched by annotation value ("User" in example) and
 
 ## Retry policies
 
-By default message is redelivered twice (received 3 times in total). Delay between redelivered can be specified with config variable "neostarter.rabbitmq.retryMessageTT" (in milis, by default 15 minutes). After that message goes to dle exachange named: "dle-$your_exchange-name" i.e. for exchange 'user-created' message will go to 'dle-user-created'.
+By default message is redelivered twice (received 3 times in total). Delay between redelivered can be specified with config variable "neostarter.rabbitmq.retryMessageTT" (in milis, by default 15 minutes). After that message goes to dle exachange named: "dle-$your_exchange-name" i.e. for exchange 'user' message will go to 'dle-user'.
 
 ## Examples
 
 ~~~~
 @Service
-public class JobOfferPublisher {
+public class UserPublisher {
 
-    private static final Logger LOG = LoggerFactory.getLogger(JobOfferPublisher.class);
-    private static final String EXCHANGE_NAME = "jobOffer";
-    private static final String ROUTING_KEY = "jobOffer.created";
+    private static final Logger LOG = LoggerFactory.getLogger(UserPublisher.class);
+    private static final String EXCHANGE_NAME = "user";
+    private static final String ROUTING_KEY = "user.created";
 
 
     private final TracedRabbitTemplate rabbitTemplate;
@@ -52,15 +52,9 @@ public class JobOfferPublisher {
         this.rabbitTemplate = rabbitTemplate;
     }
 
-    public void publish(JobOffer jobOffer) {
-        LOG.info("Publishing JobOffer: {}", jobOffer);
-        ResourceEvent resourceEvent = ResourceEvent.builder()
-                .appCode("SKILLHUNT")
-                .sourceObject(jobOffer)
-                .type("JobOffer")
-                .build();
-        LOG.info("Converted JobOffer to ResourceEvent: {}", resourceEvent);
-        rabbitTemplate.sendJson(EXCHANGE_NAME, ROUTING_KEY, resourceEvent);
+    public void publish(User user) {
+        LOG.info("Publishing User : {}", user);
+        rabbitTemplate.sendJson(EXCHANGE_NAME, ROUTING_KEY, user);
     }
 }
 ~~~~
