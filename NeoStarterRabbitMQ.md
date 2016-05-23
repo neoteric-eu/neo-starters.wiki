@@ -4,7 +4,7 @@ Enables and preconfigures RabbitMQ. Introduces @RabbitEntity and RetryPolicies f
 
 ## @RabbitEntity
 
-Using @RabbitEntity class is matched by annotation value - "user" in example (by default RabbitMQ matches by class name & path which can be very inconvinient having multiple projects). It's recommended to specify base project package to scan for @RabbitEntities (to not scan the whole class path). It can be specified with config value: "neostarter.rabbitmq.packagesToScan"
+Using @RabbitEntity object sent as messages are matched by annotation value - "user" in example (by default RabbitMQ matches by class name & path which can be very inconvinient having multiple projects). It's recommended to specify base project package to scan for @RabbitEntities (to not scan the whole class path). It can be specified with config value: "neostarter.rabbitmq.packagesToScan"
 
 
 Example:
