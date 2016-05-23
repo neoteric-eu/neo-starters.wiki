@@ -58,4 +58,33 @@ public class UserPublisher {
     }
 }
 ~~~~
-B2
+
+~~~~
+@Service
+public class CreatedUserListener {
+
+    public static final String EXCHANGE_NAME = "user";
+    public static final String QUEUE_NAME = "userNotifier";
+    public static final String ROUTING_KEY = "user.created";
+
+    private static final Logger LOG = LoggerFactory.getLogger(CreatedUserListener .class);
+
+    private final CreatedUserHandler createdUserHandler;
+
+    @Autowired
+    public CreatedEventListener(CreatedUserHandler createdUserHandler) {
+        this.createdUserHandler= createdUserHandler;
+    }
+
+    @RabbitListener(bindings = @QueueBinding(
+            value = @Queue(value = QUEUE_NAME, durable = "true", exclusive = "false", autoDelete = "false"),
+            exchange = @Exchange(value = EXCHANGE_NAME, type = ExchangeTypes.TOPIC, durable = "true", autoDelete = "false"),
+            key = ROUTING_KEY))
+    void handleMessage(User user) {
+        LOG.info("New {} to process.", user);
+        createdUserHandler.handle(user);
+        LOG.info("{} processed successfully.", user);
+    }
+
+}
+~~~~
