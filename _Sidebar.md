@@ -27,3 +27,6 @@
   * neo-starter-jersey (deprecated)
   * neo-starter-jersey-test (deprecated)
   * [neo-starter-rabbit](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ)
+    * [@RabbitEntity](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ#rabbitEntity)
+    * [Retry policies](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ#retry-policies)
+    * [Examples](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ#examples)
