@@ -159,7 +159,7 @@ When Spring Security is on the classpath, these handlers are available:
 
 |`AuthenticationExceptionHandler`
 |`AuthenticationException`
-|403
+|401
 |ERROR
 |true
 
