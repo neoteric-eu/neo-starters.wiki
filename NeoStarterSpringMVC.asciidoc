@@ -102,8 +102,6 @@ If you need you can further customize `HttpServletResponse` (adding headers etc.
 * `*boolean suppressStacktrace() default false*` - Should the stacktrace be always suppressed (despite `server.error.includeStacktrace` property.
 * `*boolean suppressException() default false*` - Should the exception type information be suppressed.
 
-
-
 ### Default exception handlers
 
 Starter provides default handlers for common exceptions.
@@ -208,6 +206,17 @@ For development purposes showing stacktrace in error message can be really helpf
   }
 ----
 
+If you use default handlers and need to provide 'cause' value for them you can do it by providing `cause-mapping`
+map property via application property file.
+The key is the handler full class name and value is what is going to be returned. Example in yaml format:
+
+[source, yaml]
+----
+neostarter:
+  error-handling:
+        cause-mapping:
+          com.neoteric.starter.mvc.errorhandling.handlers.common.IllegalArgumentExceptionHandler: INVALID_CODE
+----
 You can fully disable REST Exception handling behaviour with `*neostarter.mvc.errorHandling.enabled=false*`
 
 ## Bean validation
