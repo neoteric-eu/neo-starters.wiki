@@ -40,7 +40,7 @@ General concept is to map exceptions thrown by the application to a standardized
   "path" : "/api/endpoint", <3>
   "status" : 500, <4>
   "error" : "Internal Server Error", <5>
-  "applicationCode" : "BAD_CODE", <6>
+  "cause" : "BAD_CODE", <6>
   "exception" : "java.lang.RuntimeException", <7>
   "message" : "Unknown error" <8>
 }
@@ -50,7 +50,7 @@ General concept is to map exceptions thrown by the application to a standardized
 <3> current request URI
 <4> HTTP Status code returned
 <5> HTTP Status phrase
-<6> _(optional)_ Can return any String-typed code you specify in `@RestExceptionHandlerProvider` parameter.
+<6> _(optional)_ Can return any String-typed value you specify in `@RestExceptionHandlerProvider` parameter.
 <7> Exception, which caused application to stop
 <8> Message with details regarding exception
 
@@ -98,9 +98,11 @@ If you need you can further customize `HttpServletResponse` (adding headers etc.
 
 * `*Level logLevel() default Level.ERROR*` - Specifies level of log statement to application server log.
 * `*HttpStatus httpStatus() default HttpStatus.INTERNAL_SERVER_ERROR*` - Specifies HTTP status to be returned.
-* `*String applicationCode() default ""*` - If provided, the code will be returned as applicationCode field in error response.
+* `*String cause() default ""*` - If provided, value will be returned as cause field in error response. This is kind of a generic placeholder for additional value your application can return (which is easily set up via annotation parameter and not implementing `additionalInfo` method). 
 * `*boolean suppressStacktrace() default false*` - Should the stacktrace be always suppressed (despite `server.error.includeStacktrace` property.
 * `*boolean suppressException() default false*` - Should the exception type information be suppressed.
+
+
 
 ### Default exception handlers
 
