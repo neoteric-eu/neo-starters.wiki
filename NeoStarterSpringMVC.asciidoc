@@ -218,7 +218,10 @@ neostarter:
           com.neoteric.starter.mvc.errorhandling.handlers.common.IllegalArgumentExceptionHandler: INVALID_CODE
 ----
 
-TIP : It is also possible to use same approach for your custom handlers if you find it convenient (instead of providing annotation parameter value).
+[TIP]
+====
+It is also possible to use same approach for your custom handlers if you find it convenient (instead of providing annotation parameter value).
+====
 
 You can fully disable REST Exception handling behaviour with `*neostarter.mvc.errorHandling.enabled=false*`
 
