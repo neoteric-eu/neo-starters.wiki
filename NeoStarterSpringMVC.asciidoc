@@ -496,17 +496,42 @@ API endpoint methods are public methods in every class annotated with `@ApiContr
 
 If you specify `resourceName` param on `@ApiController` it will be prepended in each of mentioned log statements. 
 
-### Entry point
+#### Entry point
 
 Example method signature:
 `public String searchWithParams(ZonedDateTime dateTime, int number)`
 
 will result in following entry point log statement:
-`09:58:16.569 [main] INFO com.neoteric.starter.feign.CustomFeignProperties - [JobOffer] Search with params [dateTime: 2010-01-10T10:00Z, number: 2010].`
+`09:58:16.569 [main] INFO com.neoteric.offers.JobOffersController - [JobOffer] Search with params [dateTime: 2010-01-10T10:00Z, number: 2010].`
 
 * [JobOffer] prefix is added if: `@ApiController(resourceName="JobOffer")`
-* "Search with params" is method name converted to a human readable sentence
+* "Search with paramsis a method name converted to a human readable sentence. 
 * Parameter names are taken as-is from method argument names
+* Only primitives and java standard types will be logged as parameters in initial log statement
+
+#### Logging custom parameter types
+
+If there are 'custom' type arguments in method signature, they will be logged into next log statement.
+Custom type arguments are all types which are not primitive and its package does not start with 'java'.
+
+Example:
+`10:09:18.121 [main] DEBUG com.neoteric.offers.JobOffersController - [JobOffer] Details: [offer: Offer(name=abc, value=5)].`
+
+#### Exit point
+
+Exit point log statement is very similar with entry point one, with an addition of method time execution, example:
+`10:11:43.396 [main] INFO com.neoteric.offers.JobOffersController - [JobOffer] Search with params [dateTime: 2010-01-10T10:00Z, number: 2010] took 0.196 seconds.`
+
+#### Additional logs
+
+There are two additional events log.
+
+. If method response is of `JsonApiObject` type, returning details will be provided:
+`10:10:53.607 [main] DEBUG com.neoteric.offers.JobOffersController - [JobOffer] Returning [Offer(name=abc, value=5)].`
+. If method response is of `JsonApiList` type, list size will be provided:
+`10:11:43.396 [main] INFO com.neoteric.offers.JobOffersController - [JobOffer] Returning 1 item.`
+
+Level of each of these statements is configurable via `neostarter.mvc.logging` properties.
 
 To disable API endpoint logging provide application property: `neostarter.mvc.logging.enabled=false`
 
