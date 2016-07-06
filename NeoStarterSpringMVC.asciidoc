@@ -491,7 +491,24 @@ RequestParameters module can be further used to automatically build queries to d
 
 ## API endpoint logging 
 
-eao
+Every API endpoint method (it's entry and exit point) will be logged - based on the method signature.
+API endpoint methods are public methods in every class annotated with `@ApiController`.
+
+If you specify `resourceName` param on `@ApiController` it will be prepended in each of mentioned log statements. 
+
+### Entry point
+
+Example method signature:
+`public String searchWithParams(ZonedDateTime dateTime, int number)`
+
+will result in following entry point log statement:
+`09:58:16.569 [main] INFO com.neoteric.starter.feign.CustomFeignProperties - [JobOffer] Search with params [dateTime: 2010-01-10T10:00Z, number: 2010].`
+
+* [JobOffer] prefix is added if: `@ApiController(resourceName="JobOffer")`
+* "Search with params" is method name converted to a human readable sentence
+* Parameter names are taken as-is from method argument names
+
+To disable API endpoint logging provide application property: `neostarter.mvc.logging.enabled=false`
 
 ## Logback configuration
 
