@@ -489,6 +489,10 @@ Pagination defined as integers
 RequestParameters module can be further used to automatically build queries to databases. 
 `neo-starter-mongodb` is such an example. It builds whole Criteria object for Mongo DB find query, basing on Request Parameters.
 
+## API endpoint logging 
+
+eao
+
 ## Logback configuration
 
 `neo-starter-springmvc` provides convenient defaults for Logback configuration. For production it has few modifications over standard Spring Boot ones:
