@@ -499,9 +499,11 @@ If you specify `resourceName` param on `@ApiController` it will be prepended in 
 #### Entry point
 
 Example method signature:
+
 `public String searchWithParams(ZonedDateTime dateTime, int number)`
 
 will result in following entry point log statement:
+
 `09:58:16.569 [main] INFO com.neoteric.offers.JobOffersController - [JobOffer] Search with params [dateTime: 2010-01-10T10:00Z, number: 2010].`
 
 * [JobOffer] prefix is added if: `@ApiController(resourceName="JobOffer")`
@@ -527,6 +529,7 @@ Exit point log statement is very similar with entry point one, with an addition 
 There are two additional events log.
 
 . If method response is of `JsonApiObject` type, returning details will be provided:
+
 `10:10:53.607 [main] DEBUG com.neoteric.offers.JobOffersController - [JobOffer] Returning [Offer(name=abc, value=5)].`
 . If method response is of `JsonApiList` type, list size will be provided:
 `10:11:43.396 [main] INFO com.neoteric.offers.JobOffersController - [JobOffer] Returning 1 item.`
