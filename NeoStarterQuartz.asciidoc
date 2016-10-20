@@ -1,0 +1,23 @@
+# neo-starter-quartz
+
+This Quartz starter is highly based on Spring Boot Quartz support https://github.com/spring-projects/spring-boot/pull/4299/[PR].
+It adds Quartz dependency and preconfigures `https://github.com/spring-projects/spring-framework/blob/master/spring-context-support/src/main/java/org/springframework/scheduling/quartz/SchedulerFactoryBean.java[SchedulerFactoryBean]`.
+
+Starter will fetch and add to `SchedulerFactoryBean` all beans of types:
+
+* `JobDetail`
+* `Trigger`
+* `Calendar`
+
+If you need to provide custom Quartz properties you need to add them to `*neostarter.quartz.properties*` map, ex. `neostarter.quartz.properties.org.quartz.threadPool.threadCount=1`.
+
+You can also add custom configuration of `SchedulerFactoryBean` programatically.
+It's possible by implementing and providing @Bean of `SchedulerFactoryBeanCustomizer` type.
+
+Quartz uses in-memory `RAMJobStore` by default.
+If there is a `DataSource` bean detected, it will be used as a persistent job store.
+In such case Quartz database schema will be initialized on startup by running SQL script (default location: `classpath:db/schema-quartz.sql`).
+To change script location use `*neostarter.quartz.jdbc.schema*`, to disable Quartz schema initalization use `*neostarter.quartz.jdbc.initialize=false*`.
+To disable Quartz set `*neostarter.quartz.enabled=false*`.
+It will veto all Quartz triggers.
+It may come in handy for integration tests using Quartz.
