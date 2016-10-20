@@ -20,6 +20,7 @@
     * [@FixedClock](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterTest#fixedclock)
     * [@WireMock](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterTest#wiremock)
   * [neo-starter-mongo](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterMongo)
+    * [MongoBee support](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterMongo#mongobee-support)
   * [neo-starter-rabbit](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ)
     * [@RabbitEntity](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ#rabbitentity)
     * [Retry policies](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ#retry-policies)
