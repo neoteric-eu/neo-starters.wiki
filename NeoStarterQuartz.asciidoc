@@ -26,3 +26,7 @@ It is always possible to fallback to `RAMJobStore` by setting `*neoteric.quartz.
 TIP: To disable Quartz set `*neostarter.quartz.enabled=false*`.
 It will veto all Quartz triggers.
 It may come in handy for integration tests using Quartz.
+
+## MongoDB Job Store
+
+a
