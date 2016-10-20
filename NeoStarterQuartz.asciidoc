@@ -17,7 +17,12 @@ It's possible by implementing and providing @Bean of `SchedulerFactoryBeanCustom
 Quartz uses in-memory `RAMJobStore` by default.
 If there is a `DataSource` bean detected, it will be used as a persistent job store.
 In such case Quartz database schema will be initialized on startup by running SQL script (default location: `classpath:db/schema-quartz.sql`).
-To change script location use `*neostarter.quartz.jdbc.schema*`, to disable Quartz schema initalization use `*neostarter.quartz.jdbc.initialize=false*`.
-To disable Quartz set `*neostarter.quartz.enabled=false*`.
+
+* To change script location use `*neostarter.quartz.jdbc.schema*`
+* To disable Quartz schema initalization use `*neostarter.quartz.jdbc.initialize=false*`.
+
+It is always possible to fallback to `RAMJobStore` by setting `*neoteric.quartz.forceRamJobStore=true*`.
+
+TIP: To disable Quartz set `*neostarter.quartz.enabled=false*`.
 It will veto all Quartz triggers.
 It may come in handy for integration tests using Quartz.
