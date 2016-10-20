@@ -5,15 +5,17 @@ Enables and preconfigures MongoDB
 ## MongoBee support
 
 To enable easier database migrations, we have added https://github.com/mongobee/mongobee[MongoBee] support out of the box.
+To start you just need to add your `@ChangeLog` classes to your code.
 
 * MongoBee uses `spring.data.mongodb.uri` for making the connection by default.
 You can override it by specifying custom Mongo URI via `*neostarter.mongobee.uri*`.
 
 NOTE: Only MongoDB URI parameter is supported (MongoDB Driver >3.0 deprecated other styles of defining connection)
 
-* MongoBee uses default Spring Boot package to scan for `@ChangeLog` classes. It means that package is specified by location of your `@SpringBootApplication` class (`@AutoConfigurationPackage` to be exact). You can override it by specifying custom package name via `*neostarter.mongobee.packageToScan*`.
+* MongoBee uses default Spring Boot package to scan for `@ChangeLog` classes.
+It means that package is specified by location of your `@SpringBootApplication` class (`@AutoConfigurationPackage` to be exact).
+You can override it by specifying custom package name via `*neostarter.mongobee.packageToScan*`.
 
-To start you just need to add your `@ChangeLog` classes in your code.
-
+* MongoBee supports Spring profiles. It is explained https://github.com/mongobee/mongobee/wiki/How-to-use-mongobee#secprofile[here].
 
 To disable MongoBee set `*neostarter.mongobee.enabled=false*`
