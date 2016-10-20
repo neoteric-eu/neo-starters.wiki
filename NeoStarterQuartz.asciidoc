@@ -29,4 +29,6 @@ It may come in handy for integration tests using Quartz.
 
 ## MongoDB Job Store
 
-a
+Neo Starter Quartz comes with https://github.com/michaelklishin/quartz-mongodb[quartz-mongodb] support.
+It will be autoconfigured as long as `quartz-mongodb` dependency is on class path.
+
