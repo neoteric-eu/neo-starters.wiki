@@ -30,5 +30,12 @@ It may come in handy for integration tests using Quartz.
 ## MongoDB Job Store
 
 Neo Starter Quartz comes with https://github.com/michaelklishin/quartz-mongodb[quartz-mongodb] support.
-It will be autoconfigured as long as `quartz-mongodb` dependency is on class path.
+It will be autoconfigured as long as `quartz-mongodb` dependency is on the application classpath.
 
+`MongoDBJobStore` will use `spring.data.mongodb.uri` connection URI by default. To override use `*neostarter.quartz.mongo.uri*`.
+
+NOTE: Only MongoDB URI parameter is supported (MongoDB Driver >3.0 deprecated other styles of defining connection)
+
+To change collection prefix set `*neostarter.quartz.mongo.collectionPrefix*`.
+
+TIP: Even adding `quartz-mongodb` to classpath, you still can fallback with `*neoteric.quartz.forceRamJobStore=true*` option.
