@@ -24,4 +24,6 @@
   * [neo-starter-rabbit](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ)
     * [@RabbitEntity](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ#rabbitentity)
     * [Retry policies](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ#retry-policies)
-    * [Examples](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ#examples)
+    * [Examples](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterRabbitMQ#examples
+  * [neo-starter-quartz](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterQuartz)
+    * [MongoDB Job Store](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterQuartz#mongodb-job-store)
