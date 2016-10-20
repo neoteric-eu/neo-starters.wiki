@@ -1,7 +1,7 @@
 * [Introduction](https://github.com/neoteric-eu/neo-starters/wiki)
 * [Project structure](https://github.com/neoteric-eu/neo-starters/wiki/ProjectStructure)
 * Starters
-  * [neo-starter-springmvc](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC)
+  * [neo-starter](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC)
     * [JSR-310](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#jsr-310)
     * [Exception handling](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#rest-exception-handling)
     * [Bean validation](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#bean-validation)
@@ -14,7 +14,7 @@
     * [Request parameters] (https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#request-parameters)
     * [API endpoint logging](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#api-endpoint-logging)
     * [Logback configuration](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVC#logback-configuration)
-  * [neo-starter-springmvc-test](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest)
+  * [neo-starter-test](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest)
     * [Testing dependencies](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest#testing-libraries)
     * [Testing entry point](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest#testing-entry-point)
     * [@FixedClock](https://github.com/neoteric-eu/neo-starters/wiki/NeoStarterSpringMVCTest#fixedclock)
