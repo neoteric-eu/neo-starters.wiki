@@ -1,0 +1,7 @@
+# neo-starter-mongo
+
+Enables and preconfigures MongoDB
+
+## MongoBee support
+
+To enable easier database migrations, we have added support out of the box.
