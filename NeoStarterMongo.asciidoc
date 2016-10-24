@@ -1,6 +1,8 @@
 # neo-starter-mongo
 
-Enables and preconfigures MongoDB
+Enables and preconfigures MongoDB.
+
+IMPORTANT: MongoDB connection related things should be configured using `*uri*` parameter. Providing `hostname` and `port` is deprecated since MongoDB Driver >3.0. What's more replica set connection can be provided only with `uri` parameter.  
 
 ## MongoBee support
 
